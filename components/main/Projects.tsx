@@ -14,7 +14,7 @@ const Projects = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-4 md:px-10">  
         <ProjectCard
           src="/branditbg.png"
-          title="AI-Powered Marketing Copy Generator"
+          title="AI-Powered Marketing Copy Generator application"
           description="A cutting-edge AI-powered marketing platform that revolutionizes how businesses create their brand content. 
           Built with Next.js and AWS serverless infrastructure, this application empowers users to generate professional brand and marketing copy instantly through OpenAI's powerful API."
           technologies={["Next.js", "React", "Typescript", "Tailwind CSS", "Python", "OpenAI API", "AWS"]}

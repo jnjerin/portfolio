@@ -8,25 +8,20 @@ import { useState } from 'react'
 const resumeLink = {
   name: 'Resume',
   url: '/resume/JoanNdegwa_Resume.pdf', 
-  icon: <FaFileDownload className="text-white text-2xl group-hover:text-purple-400" />,
+  icon: <FaFileDownload className="text-white text-2xl group-hover:text-accent-purple" />,
 }
 
 const socialLinks = [
   {
     name: 'GitHub',
     url: 'https://github.com/jnjerin',
-    icon: <FaGithub className="text-white text-2xl hover:text-purple-400" />,
+    icon: <FaGithub className="text-white text-2xl hover:text-accent-purple" />,
   },
   {
     name: 'LinkedIn',
     url: 'https://linkedin.com/in/joannjerin',
-    icon: <FaLinkedin className="text-white text-2xl hover:text-purple-400" />,
+    icon: <FaLinkedin className="text-white text-2xl hover:text-accent-purple" />,
   },
-  // {
-  //   name: 'Discord',
-  //   url: 'https://discord.com/users/yourusername',
-  //   icon: <FaDiscord className="text-white text-2xl hover:text-purple-400" />,
-  // },
 ]
 
 const Contact = () => {
@@ -71,58 +66,67 @@ const Contact = () => {
   }
 
   return (
-    <div className="relative flex flex-col items-center justify-center min-h-screen py-20" id="contact">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#0F1624]/50 pointer-events-none" />
+    <div className="relative flex flex-col items-center justify-center min-h-screen py-20 px-4" id="contact">
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-gradient-start/5 to-gradient-end/5 pointer-events-none" />
 
       <motion.div
-        variants={slideInFromLeft(0.5)}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={slideInFromLeft(0.3)}
         className='flex flex-col items-center justify-center mb-12'
       >
-        <h1 className="text-[40px] font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
+        <h2 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gradient-start via-accent-purple to-gradient-end mb-4">
           Let&apos;s Work Together
-        </h1>
-        <p className="text-gray-400 text-center mt-4 max-w-md">
+        </h2>
+        <p className="text-muted text-center text-lg max-w-md">
           Have a project in mind? Let&apos;s create something amazing together.
         </p>
       </motion.div>
 
-      <div className="grid md:grid-cols-2 gap-6 w-full max-w-5xl px-4">
+      <div className="grid md:grid-cols-2 gap-6 w-full max-w-5xl">
         <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
           variants={slideInFromLeft(0.5)}
-          className="backdrop-blur-lg bg-[#0F1624]/40 p-8 rounded-2xl border border-[#2A0E61]/50 shadow-xl"
+          className="backdrop-blur-lg bg-surface/60 p-8 rounded-2xl ring-1 ring-white/10 hover:ring-accent-purple/30 transition-all duration-300"
         >
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
-              <label className="text-gray-300 text-sm">Your Name</label>
+              <label className="text-zinc-300 text-sm font-medium">Your Name</label>
               <input
                 name="name"
                 type="text"
                 required
                 value={formData.name}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-lg bg-[#1A1A1A]/40 border border-[#2A0E61]/50 focus:border-purple-500 focus:ring-2 focus:ring-purple-500 transition-all outline-none text-white"
+                className="w-full px-4 py-3 rounded-lg bg-surface/40 ring-1 ring-white/10 focus:ring-2 focus:ring-accent-purple transition-all outline-none text-white placeholder:text-muted"
+                placeholder="John Doe"
               />
             </div>
             <div className="space-y-2">
-              <label className="text-gray-300 text-sm">Email Address</label>
+              <label className="text-zinc-300 text-sm font-medium">Email Address</label>
               <input
                 name="email"
                 type="email"
                 required
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-lg bg-[#1A1A1A]/40 border border-[#2A0E61]/50 focus:border-purple-500 focus:ring-2 focus:ring-purple-500 transition-all outline-none text-white"
+                className="w-full px-4 py-3 rounded-lg bg-surface/40 ring-1 ring-white/10 focus:ring-2 focus:ring-accent-purple transition-all outline-none text-white placeholder:text-muted"
+                placeholder="john@example.com"
               />
             </div>
             <div className="space-y-2">
-              <label className="text-gray-300 text-sm">Message</label>
+              <label className="text-zinc-300 text-sm font-medium">Message</label>
               <textarea
                 name="message"
                 rows={4}
                 required
                 value={formData.message}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-lg bg-[#1A1A1A]/40 border border-[#2A0E61]/50 focus:border-purple-500 focus:ring-2 focus:ring-purple-500 transition-all outline-none text-white"
+                className="w-full px-4 py-3 rounded-lg bg-surface/40 ring-1 ring-white/10 focus:ring-2 focus:ring-accent-purple transition-all outline-none text-white placeholder:text-muted resize-none"
+                placeholder="Your message..."
               />
             </div>
             <motion.button
@@ -130,37 +134,50 @@ const Contact = () => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               disabled={isSubmitting}
-              className={`w-full py-4 bg-gradient-to-r from-purple-500 to-cyan-500 text-white rounded-lg flex items-center justify-center space-x-2 transition-all ${isSubmitting ? 'opacity-70 cursor-not-allowed' : 'hover:opacity-90'}`}
+              className={`w-full py-4 bg-gradient-to-r from-gradient-start via-accent-purple to-gradient-end text-white rounded-lg flex items-center justify-center space-x-2 font-semibold transition-all shadow-[0_0_30px_rgba(99,102,241,0.3)] hover:shadow-[0_0_40px_rgba(99,102,241,0.5)] ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
             >
               <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
               <FaPaperPlane className={`text-sm ${isSubmitting ? 'animate-bounce' : ''}`} />
             </motion.button>
 
             {submitStatus === 'success' && (
-              <p className="text-green-500 text-center">Message sent successfully!</p>
+              <motion.p 
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-green-400 text-center font-medium"
+              >
+                ✓ Message sent successfully!
+              </motion.p>
             )}
             {submitStatus === 'error' && (
-              <p className="text-red-500 text-center">Failed to send message. Please try again.</p>
+              <motion.p 
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-red-400 text-center font-medium"
+              >
+                ✗ Failed to send message. Please try again.
+              </motion.p>
             )}
           </form>
         </motion.div>
 
-         {/* Social links section    */}
         <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
           variants={slideInFromRight(0.5)}
-          className="backdrop-blur-lg bg-[#0F1624]/40 p-6 rounded-2xl border border-[#2A0E61]/50 shadow-xl h-fit"
+          className="backdrop-blur-lg bg-surface/60 p-8 rounded-2xl ring-1 ring-white/10 hover:ring-accent-purple/30 transition-all duration-300 h-fit"
         >
-          <h3 className="text-xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
+          <h3 className="text-2xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-gradient-start to-gradient-end">
             Connect With Me
           </h3>
           <motion.a
             href={resumeLink.url}
             download
-            whileHover={{ scale: 1.02, boxShadow: "0 0 20px rgba(168, 85, 247, 0.4)" }}
+            whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="flex items-center justify-center space-x-3 mb-8 p-4 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-xl text-white font-medium transition-all duration-300"
+            className="flex items-center justify-center space-x-3 mb-8 p-4 bg-gradient-to-r from-gradient-start via-accent-purple to-gradient-end rounded-xl text-white font-semibold transition-all duration-300 shadow-[0_0_30px_rgba(99,102,241,0.3)] hover:shadow-[0_0_40px_rgba(99,102,241,0.5)]"
           >
-                       
             <FaFileDownload className="text-white text-2xl transition-transform group-hover:rotate-12" />
             <span>Download Resume</span>
           </motion.a>
@@ -172,11 +189,11 @@ const Contact = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ y: -5 }}
-                className="group flex flex-col items-center justify-center rounded-xl bg-[#1A1A1A]/40 p-6 hover:bg-[#2A0E61]/50 transition-all duration-300"
+                className="group flex flex-col items-center justify-center rounded-xl bg-surface/40 ring-1 ring-white/10 p-6 hover:bg-gradient-card hover:ring-accent-purple/30 transition-all duration-300"
               >
                 <div className="flex flex-col items-center gap-3">
                   {social.icon}
-                  <p className="text-gray-300 text-sm font-medium">{social.name}</p>
+                  <p className="text-zinc-300 text-sm font-medium group-hover:text-accent-purple transition-colors">{social.name}</p>
                 </div>
               </motion.a>
             ))}

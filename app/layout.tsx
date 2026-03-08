@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { Sora } from "next/font/google";
-// import { Space Grotesk } from "next/font/google";
+import { Inter } from "next/font/google";
 
 import "./globals.css";
 // import StarsCanvas from "@/components/main/StarBackground";
 import Navbar from "@/components/main/Navbar";
 import Footer from "@/components/main/Footer";
 
-const sora = Sora({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Joan Njeri - Full Stack Developer | Web & Mobile",
@@ -21,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${sora.className} bg-[#030014] overflow-y-scroll overflow-x-hidden`}
+      <body className={`${inter.className} bg-[#030014] overflow-y-scroll overflow-x-hidden`}
       >
         {/* <StarsCanvas /> */}
         <Navbar />

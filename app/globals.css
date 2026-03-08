@@ -145,6 +145,12 @@ body {
   /* font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; */
   background-color: var(--bg);
   color: var(--txt);
+  letter-spacing: -0.02em;
+}
+
+/* Remove tight tracking from hero section */
+[id="hero"] {
+  letter-spacing: normal;
 }
 
 .elev-1 {

@@ -21,11 +21,10 @@ const HeroContent = () => {
           </h1>
 
           <div className="flex flex-wrap gap-2">
-            <div className="px-3 py-1.5 rounded-full bg-gradient-to-r from-gradient-start/10 to-accent/10 ring-1 ring-gradient-start/30 font-medium text-sm text-transparent bg-clip-text bg-gradient-to-r from-gradient-start to-accent">
+            <div className="px-3 py-1.5 rounded-full ring-1 ring-gradient-start/30 font-medium text-sm text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-300 to-blue-300">
               Full-Stack Engineer
             </div>
-            <div className="text-sm text-zinc-400 px-1">|</div>
-            <div className="px-3 py-1.5 rounded-full bg-gradient-to-r from-accent-purple/10 to-highlight/10 ring-1 ring-accent-purple/30 font-medium text-sm text-transparent bg-clip-text bg-gradient-to-r from-accent-purple to-highlight">
+            <div className="px-3 py-1.5 rounded-full ring-1 ring-accent-purple/30 font-medium text-sm text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-purple-300 to-purple-300">
               Open Source Contributor
             </div>
           </div>

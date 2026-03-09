@@ -34,15 +34,22 @@ const ProjectDetailPage = () => {
 
   const statusColor = getStatusColor(project.status);
 
-  // Helper function to render markdown-like text with bold (**text**)
+  // Helper function to render markdown-like text with bold (**text**) and code (`text`)
   const renderText = (text: string) => {
-    const parts = text.split(/(\*\*.*?\*\*)/g);
+    const parts = text.split(/(\*\*.*?\*\*|`.*?`)/g);
     return parts.map((part, idx) => {
       if (part.startsWith("**") && part.endsWith("**")) {
         return (
           <strong key={idx} className="text-zinc-200 font-semibold">
             {part.slice(2, -2)}
           </strong>
+        );
+      }
+      if (part.startsWith("`") && part.endsWith("`")) {
+        return (
+          <code key={idx} className="bg-zinc-800/50 text-blue-300 px-2 py-0.5 rounded text-sm font-mono">
+            {part.slice(1, -1)}
+          </code>
         );
       }
       return <span key={idx}>{part}</span>;

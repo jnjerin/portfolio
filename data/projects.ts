@@ -362,10 +362,10 @@ export const getStatusColor = (
     case "Live":
       return { bg: "bg-green-500/10", text: "text-green-400" };
     case "Case Study":
-      return { bg: "bg-blue-500/10", text: "text-blue-400" };
+      return { bg: "bg-purple-500/20", text: "text-purple-800" };
     case "In Development":
-      return { bg: "bg-yellow-500/10", text: "text-yellow-400" };
+      return { bg: "bg-yellow-500/10", text: "text-yellow-600" };
     case "Private":
-      return { bg: "bg-gray-500/10", text: "text-gray-400" };
+      return { bg: "bg-gray-500/10", text: "text-gray-600" };
   }
 };

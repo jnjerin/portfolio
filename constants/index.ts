@@ -344,14 +344,14 @@ export const AI_Integration_skill = [
     height: 80,
   },
   {
-    skill_name: "Google Vertex AI",
-    Image: "/google-vertex.png",
+    skill_name: "Claude API",
+    Image: "/claude.png",
     width: 80,
     height: 80,
   },
   {
-    skill_name: "Google ADK",
-    Image: "/google-adk.png",
+    skill_name: "Google Vertex AI",
+    Image: "/google-vertex.png",
     width: 80,
     height: 80,
   },

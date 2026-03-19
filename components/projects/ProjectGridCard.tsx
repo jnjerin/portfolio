@@ -26,7 +26,7 @@ const ProjectGridCard = ({ project }: ProjectGridCardProps) => {
           />
           {/* Status Badge */}
           <div
-            className={`absolute top-4 right-4 px-3 py-1 rounded-lg text-xs font-semibold backdrop-blur-sm ${statusColor.bg} ${statusColor.text}`}
+            className={`absolute top-4 right-4 px-3 py-1.5 rounded-lg text-xs font-bold backdrop-blur-md ring-1 ring-white/20 ${statusColor.bg} ${statusColor.text}`}
           >
             {project.status}
           </div>

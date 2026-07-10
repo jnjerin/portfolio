@@ -8,6 +8,7 @@ export type ProjectTag =
   | "AI/ML"
   | "Cloud Architecture"
   | "Full-Stack"
+  | "Quality Assurance"
   | "Client Work";
 
 export interface Project {
@@ -49,7 +50,6 @@ export interface Project {
 
   myRole?: {
     title: string;
-    duration: string;
     description: string;
   };
 
@@ -239,6 +239,111 @@ export const projects: Project[] = [
     githubButtonLabel: "GitHub Repo",
   },
   {
+    id: "utrial",
+    title: "UTrial",
+    tagline: "Enterprise clinical studies management platform for multi-site research operations",
+    
+    description: "UTrial is a comprehensive clinical studies management platform built to help healthcare research organizations streamline participant enrollment, visit scheduling, and data collection across multi-site operations. The platform manages complex workflows for organizations conducting multiple concurrent studies with distributed clinical staff, hundreds of participants, and strict regulatory compliance requirements.\n\n**Role:** Backend Lead - I designed and implemented the core backend architecture, API layer, authentication/authorization system, database schema, and compliance features (form approval workflows, encrypted photo storage, audit logging) while collaborating with frontend and mobile developers.",
+    
+    problem: "Clinical research sites were managing studies using manual processes—paper files for participant records, Excel spreadsheets for data tracking, and manual visit scheduling with shared Google Docs showing weekly participant schedules.\n\n**Operational Pain Points:**\n- Participant data scattered across paper files and Excel spreadsheets with no centralized system\n- Manual visit scheduling requiring coordinators to maintain shared documents for weekly participant schedules\n- No role-based access control—staff manually managing permissions and data access\n- Custom forms requiring weeks of development work for each new study protocol\n- Zero audit trail for regulatory compliance—couldn't prove 'who changed what data when'\n- Physical storage consuming significant office space for participant files\n\n**Business Impact:**\n\nWithout digital systems, sites struggled to scale operations efficiently. They needed a platform to:\n- Collect structured data for analytics and operational insights (manual files make analysis impossible)\n- Prove compliance and study capabilities to win more sponsor contracts (increases funding/revenue)\n- Streamline operations to handle more concurrent studies without increasing staff\n- Reduce physical storage needs and make data retrieval faster\n- Generate evidence of successful study completion to attract higher-value research contracts",
+    
+    myRole: {
+      title: "Backend Lead",
+      description: "I designed and implemented the core backend architecture, API layer, database schema, and authentication systems for UTrial while collaborating with other developers."
+    },
+    
+    architecture: "**Backend Architecture:**\n- **API Layer:** Fastify (Node.js) chosen for better performance—benchmarks show ~20-30% improvement under load, important for handling concurrent form submissions across multiple sites\n- **Database:** PostgreSQL with Prisma ORM for compile-time type-safe queries\n- **Authentication:** JWT-based auth with refresh token rotation and bcrypt password hashing\n- **Authorization:** Middleware-enforced RBAC with organization/site-level access isolation\n- **Validation:** Multi-layer validation (Zod schemas at API, Prisma constraints at DB, business logic)\n- **Security:** Encrypted photo storage for sensitive participant data with access logging\n\n**Multi-Tenant Data Model:**\n\n*Organizational Hierarchy:*\n- Organizations → Sites → Users (with role-based permissions)\n\n*Study Management:*\n- Organizations → Sites → Studies → Visit Schedules → Form Templates\n\n*Participant Tracking:*\n- Studies → Participants → Visits → Form Submissions → Approval Workflow\n\n**Multi-Platform Architecture:**\n\nThe backend is designed to serve both web and mobile frontends with equal priority:\n\n*Web Application (Next.js/React):*\n- Role-based dashboards for all users (admins, PIs, data officers, coordinators, clinicians)\n- Study management, participant tracking, and data oversight across all user roles\n- Form template creation and protocol configuration\n- Analytics and reporting for research coordinators\n- Multi-user collaboration for distributed teams\n\n*Mobile Application (React Native/Expo):*\n- Field data collection for clinicians in remote clinic settings\n- Offline-capable form submission with automatic sync\n- Visit scheduling and participant tracking on-site\n- Optimized for limited bandwidth and flaky network conditions\n\n*Backend Optimizations Supporting Both:*\n- API pagination and response compression (benefits mobile bandwidth, improves web speed)\n- Idempotent submission IDs prevent duplicate forms over unreliable connections\n- JWT refresh token rotation for long-lived sessions (mobile clinicians, web admin users)\n- Query optimization for variable network conditions (rural areas, slow network environments)\n\nThe initial MVP prioritized the web dashboard for rapid stakeholder feedback and workflow validation, with mobile functionality planned for phase 2 field deployment.\n\n**Data Flow:**\n\n1. **Client Request** (Web/Mobile) → Hits API endpoint\n2. **JWT Authentication** → Validates user identity and session\n3. **RBAC Middleware** → Checks role permissions (org/site access)\n4. **API Handler (Fastify)** → Processes business logic\n5. **Prisma ORM** → Auto-filters queries by organization/site\n6. **PostgreSQL** → Returns only authorized data\n7. **Multi-Layer Validation** → Zod schemas + Prisma constraints + business rules\n8. **Audit Log** → Records transaction (who, what, when) in append-only table\n9. **Response** → Returns data to client with proper formatting",
+    
+    decisions: [
+      "Chose Fastify over Express for better performance—benchmarks show ~20-30% improvement under load, important for handling concurrent form submissions across multiple sites",
+      "Used Prisma ORM for compile-time type safety—catches bugs like querying deleted participants or accessing non-existent database fields before runtime, preventing participant data errors",
+      "Built authentication and authorization middleware that runs before any business logic—if it reaches your function, the user is already verified. This 'security by default' pattern prevents developers from forgetting permission checks",
+      "Designed query-level access control where every database query automatically filters by user's organization and site—prevents data leakage even if application code has bugs",
+      "Built automated visit scheduling engine that generates entire visit sequence on participant enrollment—significantly reduced research coordinator workload vs. manual scheduling",
+      "Designed dynamic form template system where authorized users define form schemas with validation rules—when study protocols change, forms are updated without code deployment or engineering involvement",
+      "Built multi-stage form approval workflow where forms progress through defined stages (draft → review → query → approval → locked). Data officers and PIs can approve, reject, or flag specific fields with queries. Every action is logged with user details and timestamps for regulatory compliance",
+      "Built encrypted photo storage using AES-256-CBC encryption for sensitive participant identification photos—encryption keys stored separately from file paths, with access logging tracking who viewed each photo and when for HIPAA audit trails",
+      "Designed APIs for mobile-first operations—pagination for limited bandwidth, idempotent submission IDs to prevent duplicates over flaky networks, and JWT refresh token rotation for long-lived mobile sessions",
+      "Implemented append-only audit log table with no update/delete permissions—even system admins can't modify history, critical for regulatory inspections",
+      "Implemented database connection pooling to reuse connections and reduce overhead—system scales horizontally to handle increased concurrent load",
+    ],
+    
+    challenges: [],
+    
+    challengesWithSolutions: [
+      {
+        challenge: "**Visit Window Protocol Compliance**\n\nClinical studies have strict protocols like 'Week 4 visit must occur 28 days ±3 days after baseline.' Calculating valid visit windows while handling edge cases (weekends, holidays, participant rescheduling, protocol amendments) was algorithmically complex.",
+        solution: "Built a visit scheduling engine that auto-generates the entire visit sequence when a participant enrolls. It calculates early/late compliance windows based on protocol definitions, flags visits at risk of missing deadlines, and handles rescheduling while maintaining protocol adherence. This significantly reduced coordinator workload and eliminated protocol violation risks."
+      },
+      {
+        challenge: "**Dynamic Form Validation Without Code Deployment**\n\nEach clinical study has different forms (screening questionnaires, safety assessments, lab results) with protocol-specific validation rules (e.g., glucose: 70-180 mg/dL, PHQ-9 depression score: 0-27). Hard-coding validation for every study wasn't scalable.",
+        solution: "Designed a form template system where authorized data teams create form schemas with field types, validation rules, and required/optional flags through the user interface. The frontend dynamically renders forms from these schemas and validates submissions in real-time. When protocols change, forms are updated through the UI—no engineering involvement or code deployment needed."
+      },
+      {
+        challenge: "**Multi-Stage Form Approval Process**\n\nClinical data requires multiple review stages before being locked for regulatory submission. Forms needed to move through specific steps (draft → review → query resolution → approval → locked), with different user roles having different permissions at each step.",
+        solution: "Built a step-by-step approval process where forms progress through defined stages. Data quality officers can flag specific fields with questions (queries), study coordinators respond with explanations, and only authorized users (DATA_OFFICER, PRINCIPAL_INVESTIGATOR, ORG_ADMIN) can approve and lock final data. Every action—approvals, rejections, queries, comments—is logged with user details and timestamps for regulatory inspection."
+      },
+      {
+        challenge: "**Immutable Audit Trail for Regulatory Compliance**\n\nRegulatory audits require proving 'who submitted this data and when?' with tamper-proof records. Standard database update patterns allow data modification, creating compliance risk.",
+        solution: "Implemented an append-only audit log table that captures every data modification with user attribution, timestamp, before/after state, and action type. The PostgreSQL table has no UPDATE or DELETE permissions—even database admins can't alter history. This creates a tamper-proof record for regulatory inspections and gave the client confidence in compliance capabilities."
+      },
+      {
+        challenge: "**Multi-Tenant Data Isolation**\n\nWith multiple independent research organizations on one platform, data isolation was critical. A single authorization bug could expose Organization A's participant data to Organization B's users. Even within organizations, sites operate independently and need data isolation.",
+        solution: "Implemented organization-scoped and site-scoped queries at the Prisma ORM level—every database query automatically filters by the user's organization and site before execution. Added middleware that enforces site-level access control. Combined with PostgreSQL row-level security policies as defense-in-depth. Extensively tested with different user roles to verify zero data leakage paths."
+      },
+    ],
+    
+    results: {
+      title: "Results & Impact",
+      content: [
+        "**System Performance:**\n- Fast API response times (<200ms for most queries) with optimized database indexing\n- Database queries optimized with proper indexing and connection pooling for sub-100ms response times\n- Type-safe codebase (TypeScript + Prisma) preventing entire categories of runtime errors\n- Architecture designed for horizontal scaling to handle increased concurrent load",
+        
+        "**Business Impact:**\n- Reduced visit coordination time by automating visit generation, management and compliance tracking\n- Eliminated manual data entry errors through real-time form validation\n- Increased site capacity to handle more concurrent studies without proportional staff increase\n- Enabled data-driven decision making through structured analytics (impossible with paper/Excel systems)\n- Reduced physical storage costs by digitizing participant records\n- Improved ability to win sponsor contracts through demonstrated study completion rates, participant management capabilities, and regulatory compliance",
+        
+        "**Technical Achievements:**\n- Multi-tenant architecture with organization and site-level data isolation\n- Complete compliance system (multi-stage approvals, encrypted storage, immutable audit trails)\n- Dynamic form templates eliminating code deployments for protocol changes\n- Horizontally scalable backend supporting concurrent multi-site operations",
+      ]
+    },
+    
+    whatILearned: {
+      title: "What I Learned",
+      content: [
+        "**Healthcare Compliance Shapes Architecture from Day One:** Building for regulatory compliance meant thinking about security, audit trails, and data integrity from the first line of code. 'Move fast and break things' doesn't work in regulated industries—you need to prove data correctness and traceability at every level.",
+        "**Type Safety Prevents Data Errors:** Using TypeScript + Prisma caught hundreds of potential bugs at compile time (accessing wrong fields, querying deleted records, type mismatches). The upfront investment in strict typing saved weeks of debugging and prevented critical participant data errors.",
+        "**Multi-Tenant Security Requires Deep Architecture:** Query-level access control required understanding Prisma's filtering system, PostgreSQL row-level security, and middleware execution order. Every database query had to be organization-scoped AND site-scoped by default to prevent data leakage—sites within the same organization operate independently with separate budgets, staff, and data access. This was an architectural decision, not just a feature.",
+        "**Security for Sensitive Healthcare Data:** Implementing encrypted photo storage taught me that compliance isn't just about access control—it's defense in depth. Participant photos are encrypted with industry-standard encryption before disk storage, encryption keys are separated from file paths, and every photo access is logged with user ID and timestamp. Even if someone gained unauthorized disk access, photos remain encrypted. Role-based restrictions (lab technicians explicitly denied photo access) add another security layer. This creates an audit trail demonstrating HIPAA compliance for regulatory inspections.",
+        "**Backend Design Impacts Frontend Performance:** Learned to optimize API responses for variable network conditions—pagination strategies, response compression, and caching headers matter when users are on slow WiFi or working from rural locations. Small payload optimizations compound across hundreds of daily requests.",
+        "**Automation Creates Operational Leverage:** The visit scheduling engine was complex to build (protocol parsing, date calculations, compliance checking) but significantly reduced coordinator manual work. Investing engineering time in automation for repetitive tasks creates massive operational value.",
+      ]
+    },
+    
+    improvements: [
+      "Add real-time alerting system for protocol deviations (missed visit windows, out-of-range lab values, incomplete forms)",
+      "Build real-time analytics dashboard showing study enrollment trends, visit compliance rates, and form completion metrics",
+      "Implement integration with Electronic Health Record (EHR) systems to automatically import participant demographics and reduce duplicate data entry",
+      "Create automated participant engagement system with SMS-based surveys and visit reminders—many study participants lack smartphones, so SMS provides better reach than mobile apps",
+      "Add automated regulatory report generation—one-click export of enrollment data, visit compliance, protocol deviations, and safety events formatted for sponsor/regulatory submissions",
+      "Implement automated data de-identification pipeline—remove/mask personally identifiable information so anonymized study data can be shared with research collaborators and published in journals",
+    ],
+    
+    techStack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Fastify",
+      "PostgreSQL",
+      "Prisma",
+      "React Native",
+      "Expo",
+    ],
+    
+    tags: ["Full-Stack", "Client Work"],
+    status: "Case Study",
+    thumbnail: "/branditbg.png",
+    liveButtonLabel: "Case Study",
+    githubButtonLabel: "Private Repo",
+  },
+  {
     id: "akiliquest",
     title: "AkiliQuest",
     tagline: "AI-powered curiosity-driven learning platform with interactive knowledge exploration",
@@ -249,7 +354,6 @@ export const projects: Project[] = [
     
     myRole: {
       title: "Solo Developer (Hackathon Project)",
-      duration: "Built for Google Hackathon",
       description: "Built for Google AI hackathon as a solo full-stack project. I designed the architecture, implemented the Next.js frontend, integrated Vertex AI, optimized MongoDB queries, and built comprehensive error handling and monitoring."
     },
     
@@ -341,35 +445,75 @@ export const projects: Project[] = [
   {
     id: "hyperledger-fablo",
     title: "Hyperledger Fablo",
-    tagline:
-      "Automation tool for generating and running Hyperledger Fabric blockchain networks on Docker and Kubernetes",
-    description:
-      "Fablo is an open-source tool maintained by the Hyperledger Foundation that automates the setup, deployment, and management of Hyperledger Fabric blockchain networks. It eliminates complex manual configuration by generating Docker and Kubernetes deployments from simple configuration files.",
-    problem:
-      "Setting up Hyperledger Fabric networks requires extensive knowledge of blockchain concepts, Docker, Kubernetes, and certificate management. This steep learning curve slows down development and increases errors. Teams need a tool that abstracts complexity while remaining powerful.",
-    architecture:
-      "CLI tool written in TypeScript/Node.js. Configuration parsing and code generation. Docker Compose and Kubernetes manifest generation. Integration with GitHub Actions for CI/CD. Support for multiple consensus mechanisms.",
+    tagline: "Open-source blockchain network automation tool - Infrastructure optimization and developer tooling improvements",
+    
+    description: "Fablo is an open-source tool maintained by the Hyperledger Foundation that simplifies Hyperledger Fabric blockchain network deployment. I contributed to infrastructure optimization, developer experience improvements, and expanding tooling capabilities for blockchain engineers worldwide.",
+    
+    problem: "Hyperledger Fabric blockchain networks require complex manual configuration across Docker, Kubernetes, certificate management, and network topology. This steep learning curve creates deployment bottlenecks and increases configuration errors for development teams.\n\n**Project Goal:** Build developer tooling that abstracts infrastructure complexity while maintaining production-grade configurability for blockchain networks.",
+    
+    myRole: {
+      title: "Software Engineer",
+      description: "Contributed to Fablo's infrastructure layer through feature implementation, bug fixes, and improvements to Kubernetes support. Collaborated with the Hyperledger team through code review and iterative development on real production tooling used by blockchain engineers worldwide."
+    },
+    
+    architecture: "**Project Architecture:**\n\nCLI Tool (TypeScript/Node.js):\n- Configuration parser reading YAML/JSON network definitions\n- Code generator producing Docker Compose and Kubernetes manifests\n- Certificate and cryptographic key management\n- Multi-version Hyperledger Fabric support\n\nDeployment Targets:\n- Docker Compose for local development environments\n- Kubernetes for production-grade deployments\n- Support for multiple consensus mechanisms (Raft, Solo)\n\nCI/CD Integration:\n- GitHub Actions for automated testing\n- Multi-platform build support\n- Automated release pipelines\n\n**My Focus Areas:**\n- Implementing new CLI commands to improve developer workflow\n- Improved testing infrastructure for validating network behavior\n- Infrastructure improvements for Kubernetes support\n- Documenting new features enabling developer adoption",
+    
     decisions: [
-      "Built CLI-first approach for ease of use and automation",
-      "Implemented configuration-driven code generation for reproducibility",
-      "Added both Docker Compose (development) and Kubernetes (production) support",
-      "Used GitHub Actions for automated testing and CI/CD",
-      "Created comprehensive documentation with examples",
+      "Implemented new CLI commands enabling developers to interact with deployed networks directly, improving developer workflow and reducing manual steps",
+      "Focused on both Docker and Kubernetes deployment targets, ensuring Fablo works reliably across different infrastructure choices",
+      "Improved testing and validation across different deployment scenarios",
+      "Documented new features clearly for developer adoption",
     ],
-    challenges: [
-      "Supporting multiple Hyperledger Fabric versions simultaneously",
-      "Balancing simplicity with advanced customization needs",
-      "Managing certificate and key generation securely",
-      "Testing across different Kubernetes distributions and versions",
-      "Maintaining backward compatibility as Fabric evolves",
+    
+    challenges: [],
+    
+    challengesWithSolutions: [
+      {
+        challenge: "**Expanding CLI Capabilities for Developers**\n\nFablo's original CLI provided basic network lifecycle commands (up, down, start, stop), but developers needed direct ways to interact with deployed networks—querying what chaincodes are deployed, invoking them, enrolling users. Each new command required careful design to fit Fablo's philosophy of simplicity.",
+        solution: "Implemented new CLI commands that allow developers to work with running networks directly. These commands handle both standard and TLS-secured deployments, covering different security configurations developers use in practice. This reduced the friction developers experienced when moving beyond basic network setup."
+      },
+      {
+        challenge: "**Supporting Multiple Deployment Scenarios**\n\nFablo works with Docker Compose for local development but also supports Kubernetes for production. These are fundamentally different environments with different operational models. Features and fixes needed to work reliably in both contexts.",
+        solution: "Tested implementations across both Docker and Kubernetes deployments, identifying and fixing issues specific to each environment. This ensured features worked consistently regardless of how developers chose to run Fablo."
+      },
+      {
+        challenge: "**Building Trust in Infrastructure Tooling**\n\nDevelopers rely on infrastructure tools to work correctly—if Fablo generates broken configurations, developers lose hours debugging. There's a high bar for reliability and correctness.",
+        solution: "Invested in thorough testing and validation of new features. Built end-to-end tests that actually spin up blockchain networks and verify behavior, catching issues before they reach users. This builds confidence that Fablo works as documented."
+      },
+      {
+        challenge: "**Learning Complex Blockchain Infrastructure**\n\nHyperledger Fabric has intricate concepts—peers, orderers, certificate authorities, channels, chaincode lifecycles. Getting productive quickly required understanding this complexity deeply enough to build reliable tooling.",
+        solution: "Started with understanding the existing codebase and how Fablo solved problems in the Docker context, then applied those lessons to Kubernetes support. Collaborated with the Hyperledger team through code review and iterative feedback, learning from experienced contributors."
+      },
     ],
+    
+    results: {
+      title: "Impact & Contributions",
+      content: [
+        "**Feature Implementation:**\n- Implemented new CLI commands giving developers direct network interaction capabilities\n- Reduced friction in the developer workflow by eliminating manual steps",
+        "**Infrastructure Improvements:**\n- Extended Kubernetes support with tested, reliable features\n- Fixed bugs blocking developers from using provided examples\n- Validated features across Docker and Kubernetes deployments",
+        "**Developer Experience:**\n- Documented new features enabling adoption\n- Improved overall experience for both Docker and Kubernetes users",
+        "**Global Impact:**\n- Contributions merged into mainline and released\n- Tool used by blockchain engineers worldwide for network deployment",
+      ]
+    },
+    
+    whatILearned: {
+      title: "What I Learned",
+      content: [
+        "**Infrastructure as Developer Experience:** Building Fablo taught me that infrastructure tooling isn't just about technical correctness—it's about reducing friction for developers. Good tooling removes cognitive load and lets developers focus on their core work. When I design systems now, I think about the developer experience, not just functionality.",
+        "**Testing Infrastructure at Scale:** Blockchain networks are complex distributed systems. Testing them requires real integration tests, not just unit tests. I learned how to design test scenarios that catch real issues, write automation that's maintainable, and think about edge cases in production environments.",
+        "**Kubernetes and Container Orchestration:** Working on Kubernetes support in Fablo gave me practical understanding of how applications run at scale. Concepts like resource allocation, deployment configurations, and operational patterns directly apply to backend systems and how applications are deployed in production.",
+        "**Reliability and Precision:** Infrastructure tooling demands exactness—incorrect certificate paths, misconfigured ports, or wrong network topology breaks everything. This precision mindset translates to backend development where similar attention to detail prevents subtle bugs.",
+        "**Open Source Collaboration:** Contributing to a Hyperledger Foundation project meant working with experienced engineers who maintain production infrastructure. Code review feedback was detailed and educational. I learned to write clear pull request descriptions, defend design decisions, and iterate based on feedback from people with deep domain expertise.",
+        "**Working With Complexity:** Blockchain networks, Kubernetes operators, TLS certificates—none of this is simple. I learned that complexity requires systematic thinking: break problems into manageable pieces, understand the fundamentals deeply, test thoroughly, and communicate clearly about tradeoffs.",
+      ]
+    },
+    
     improvements: [
-      "Add interactive CLI wizard for network configuration",
-      "Implement auto-upgrade for existing deployments",
-      "Add built-in monitoring and observability stack",
-      "Create visual network topology editor",
-      "Build marketplace for community chaincode templates",
+      "Extend the feature testing matrix for Kubernetes deployments to match Docker coverage completely",
+      "Automate more of the deployment and testing process to catch issues earlier",
+      "Build additional CLI commands expanding what developers can do directly from Fablo",
     ],
+    
     techStack: [
       "TypeScript",
       "Node.js",
@@ -378,7 +522,9 @@ export const projects: Project[] = [
       "Hyperledger Fabric",
       "Bash",
       "GitHub Actions",
+      "Git",
     ],
+    
     tags: ["Open Source", "Cloud Architecture"],
     status: "Live",
     githubUrl: "https://github.com/hyperledger-labs/fablo",
@@ -386,56 +532,97 @@ export const projects: Project[] = [
     thumbnail: "/branditbg.png",
     liveButtonLabel: "View Project",
     githubButtonLabel: "My Contributions",
-  },
+  },  
   {
     id: "adoptium-aqa",
     title: "Eclipse Adoptium AQAvit",
-    tagline:
-      "Test suite for verifying the quality of Adoptium's OpenJDK binary distributions",
-    description:
-      "AQAvit is Eclipse Adoptium's comprehensive quality assurance test suite that verifies the integrity, performance, and compatibility of OpenJDK binaries across different platforms and configurations. It ensures that Adoptium's open-source Java distributions meet enterprise-grade quality standards.",
-    problem:
-      "OpenJDK quality varies across different distributions and builds. Organizations need confidence that their Java runtime is reliable and compatible. There was no comprehensive, community-maintained test suite to verify Java distribution quality.",
-    architecture:
-      "Distributed test framework across multiple platforms (Windows, Linux, macOS). Docker-based testing for consistency. GitHub Actions for CI/CD orchestration. Test result aggregation and reporting.",
+    tagline: "Test infrastructure and quality assurance automation for OpenJDK binary verification",
+    
+    description: "AQAvit is Eclipse Adoptium's comprehensive quality assurance test suite verifying the integrity, performance, and compatibility of OpenJDK binaries across platforms. I contributed to expanding test coverage, integrating external Java applications, and improving test automation to ensure OpenJDK binaries are production-ready for millions of Java users.",
+    
+    problem: "Eclipse Adoptium provides open-source OpenJDK binary distributions used by millions of Java developers globally. However, ensuring Java runtime quality across multiple operating systems and architectures requires extensive automated testing. Simply testing OpenJDK internals isn't enough—real-world compatibility matters.\n\n**Challenge:** The project needed to verify OpenJDK compatibility with actual Java applications that developers use in production (Apache Tomcat, Kafka, Jenkins, etc.), not just synthetic test cases.\n\n**Project Goal:** Build comprehensive test infrastructure that verifies OpenJDK binaries work reliably with real-world Java applications across different platforms.",
+    
+    myRole: {
+      title: "Software Engineer",
+      description: "Contributed to AQAvit's test infrastructure by integrating external Java application test suites, improving test automation across platforms, and resolving compatibility issues. Collaborated with AQAvit maintainers and communities of external Java applications to ensure OpenJDK binaries are production-ready and of highest quality."
+    },
+    
+    architecture: "**Project Architecture:**\n\n*Test Framework (Java/Bash):*\n- Functional tests validating OpenJDK core functionality\n- External application tests (Apache, Tomcat, Kafka, Jenkins)\n- Performance benchmarks measuring runtime behavior\n- System verification tests for platform-specific validation\n- Test result aggregation and reporting system\n- Support for multiple Java versions (8, 11, 17, 21+)\n\n*Infrastructure (Docker/CI):*\n- Dockerized test environments for reproducibility\n- Jenkins for continuous integration and test execution\n- Multi-platform test execution (Linux, Windows, macOS)\n- Cross-architecture testing (x86_64, ARM, s390x, ppc64le)\n\n**My Focus Areas:**\n- Integrating external Java application test suites into AQAvit\n- Building test automation that runs consistently across platforms\n- Investigating and resolving failing tests across different configurations\n- Improving test infrastructure for broader compatibility verification",
+    
     decisions: [
-      "Built modular test framework for easy expansion",
-      "Implemented parallel test execution across multiple machines",
-      "Used Docker for test environment isolation and reproducibility",
-      "Automated test execution on every build via GitHub Actions",
-      "Created detailed test reporting for visibility into quality metrics",
+      "Integrated test suites from major Java applications (Apache, Tomcat, Kafka, Jenkins) to verify real-world compatibility and catch issues that synthetic tests miss",
+      "Built test automation that runs the same tests across different operating systems and Java versions without rewriting test code",
+      "Investigated and resolved failing tests systematically, ensuring comprehensive test coverage across platforms",
+      "Focused on expanding verification coverage to ensure OpenJDK binaries work reliably with diverse Java ecosystem applications",
     ],
-    challenges: [
-      "Testing across 10+ different operating systems and architectures",
-      "Managing long-running test suites (some take 10+ hours)",
-      "Handling flaky tests in distributed systems",
-      "Maintaining test compatibility across Java versions",
-      "Coordinating with enterprise partners and maintainers",
+    
+    challenges: [],
+    
+    challengesWithSolutions: [
+      {
+        challenge: "**Integrating External Java Application Test Suites**\n\nAQAvit needed to verify OpenJDK compatibility with real applications like Apache Tomcat, Kafka, Jenkins, and others. Each application had its own test framework, dependencies, and execution requirements. Manual integration was error-prone and platform-specific.",
+        solution: "Integrated test suites from major Java applications by analyzing each application's test structure, creating wrapper automation for unified execution, and establishing how these tests would run across all supported platforms. This significantly expanded OpenJDK verification to real-world scenarios that developers actually encounter."
+      },
+      {
+        challenge: "**Building Test Automation Across Multiple Platforms**\n\nTests needed to run consistently on Linux, Windows, macOS and different CPU architectures. Writing separate tests for each platform combination would create massive code duplication and maintenance burden.",
+        solution: "Built test automation that runs the same test configurations across different operating systems and Java versions without duplicating code. This approach made tests maintainable and ensured consistent behavior validation regardless of platform."
+      },
+      {
+        challenge: "**Resolving Failing Tests Across Different Configurations**\n\nTests would pass on some platforms but fail on others. Root causes ranged from platform-specific issues, environmental differences, to compatibility gaps. Debugging required understanding Java internals and platform-specific behavior.",
+        solution: "Systematically investigated failing tests by analyzing failure patterns across platforms and Java versions. Implemented fixes addressing root causes, whether platform-specific handling, dependency issues, or compatibility gaps. This ensured external test suites could verify OpenJDK comprehensively."
+      },
+      {
+        challenge: "**Ensuring Compatibility Across Real-World Java Applications**\n\nOpenJDK is used by millions of developers with applications of varying complexity and requirements. Testing against synthetic test cases doesn't catch all real-world compatibility issues.",
+        solution: "Collaborated with maintainers of external Java applications and the AQAvit community to understand compatibility requirements and resolve issues discovered during testing. This partnership ensured OpenJDK binaries work reliably with the Java applications developers depend on."
+      },
     ],
+    
+    results: {
+      title: "Impact & Contributions",
+      content: [
+        "**Test Coverage Expansion:**\n- Integrated external Java application tests into AQAvit (Apache, Tomcat, Kafka, Jenkins)\n- Extended verification from synthetic tests to real-world compatibility scenarios\n- Enabled comprehensive testing across multiple operating systems and architectures",
+        "**Quality Assurance Improvements:**\n- Investigated and resolved compatibility issues across platforms\n- Built test automation ensuring consistent behavior across configurations\n- Ensured OpenJDK binaries work reliably with diverse Java ecosystem applications",
+        "**Global Impact:**\n- Higher quality OpenJDK distributions used by millions of Java developers\n- Reduced compatibility issues for developers using OpenJDK binaries\n- Test infrastructure continues to verify every Adoptium release across supported platforms",
+      ]
+    },
+    
+    whatILearned: {
+      title: "What I Learned",
+      content: [
+        "**Quality Assurance at Scale:** Verifying software used by millions of developers means testing across platforms, configurations, and real-world scenarios. I learned that comprehensive QA requires systematic thinking about edge cases, failure modes, and cross-platform compatibility.",
+        "**Test Automation Design:** Building tests that run reliably across different environments (Linux, Windows, macOS) and configurations requires careful design. I learned how to create automation that's maintainable, avoids duplication, and catches real issues early.",
+        "**Containerization & Docker:** Using Docker for test environment consistency taught me containerization fundamentals—isolation, reproducibility, and how containers enable reliable testing in CI/CD pipelines.",
+        "**Debugging Distributed Systems:** Java runtime testing surfaces platform-specific bugs—something working on Linux x86 might fail on Windows ARM. I learned to think systematically about cross-platform compatibility and how to isolate failure causes.",
+        "**Open Source Collaboration:** Contributing to Adoptium meant collaborating with maintainers of AQAvit and external Java applications to resolve compatibility issues. I learned to communicate technical problems clearly, respond to feedback professionally, and work effectively in distributed open-source communities.",
+        "**Production Reliability Thinking:** This work taught me that software quality isn't just about code correctness—it's about ensuring systems work reliably in production with real applications. This mindset of thinking about production scenarios applies directly to backend system design.",
+      ]
+    },
+    
     improvements: [
-      "Implement machine learning for flaky test detection",
-      "Add performance regression detection",
-      "Create automated bug reproduction for failing tests",
-      "Build benchmark comparison across Java versions",
-      "Add visual dashboards for historical trend analysis",
+      "Implement automated detection of flaky tests using historical test result analysis to identify tests with inconsistent pass/fail patterns",
+      "Build visual dashboards showing test coverage across applications and platforms, making gaps and trends visible to contributors",
+      "Expand automated testing to additional Java applications and frameworks, continuously broadening real-world compatibility coverage",
+      "Develop performance regression detection to catch performance degradation across Java versions early",
     ],
+    
     techStack: [
       "Java",
       "Bash",
       "Docker",
-      "Kubernetes",
-      "GitHub Actions",
-      "Python",
       "Linux",
+      "Jenkins",
+      "CI/CD",
+      "Groovy",
     ],
-    tags: ["Open Source"],
+    
+    tags: ["Open Source", "Quality Assurance"],
     status: "Live",
     githubUrl: "https://github.com/adoptium/aqa-tests",
     liveUrl: "https://github.com/adoptium/aqa-tests",
     thumbnail: "/branditbg.png",
     liveButtonLabel: "View Project",
     githubButtonLabel: "My Contributions",
-  },
+  }
 ];
 
 export const uniqueTags: ProjectTag[] = [

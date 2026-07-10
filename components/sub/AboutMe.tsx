@@ -22,7 +22,7 @@ const AboutMe = () => {
             </h2>
 
             <p className="text-base md:text-lg text-zinc-400 leading-relaxed">
-              I'm a full-stack engineer who builds systems that scale — from blockchain automation tooling to AI-powered platforms.
+              I'm a full-stack engineer who builds systems that scale — from automation tooling to AI-powered platforms.
             </p>
 
             <p className="text-base md:text-lg text-zinc-300 leading-relaxed">

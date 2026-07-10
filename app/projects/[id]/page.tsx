@@ -192,7 +192,6 @@ const ProjectDetailPage = () => {
               <p className="text-zinc-200 font-semibold">
                 {project.myRole.title}
               </p>
-              <p className="text-zinc-400 text-sm">{project.myRole.duration}</p>
               <p className="text-zinc-400 leading-relaxed mt-4">
                 {project.myRole.description}
               </p>
@@ -206,11 +205,49 @@ const ProjectDetailPage = () => {
             Problem Statement
           </h2>
           <div className="p-6 rounded-xl bg-surface/30 ring-1 ring-white/10 space-y-4">
-            {project.problem.split("\n\n").map((para, idx) => (
-              <p key={idx} className="text-zinc-400 leading-relaxed text-lg">
-                {renderText(para)}
-              </p>
-            ))}
+            {project.problem.split("\n\n").map((para, idx) => {
+              if (para.includes("- ")) {
+                return (
+                  <div key={idx} className="space-y-2">
+                    {para.split("\n").map((line, lineIdx) => {
+                      if (line.startsWith("- ")) {
+                        return (
+                          <div key={lineIdx} className="flex gap-3 ml-4">
+                            <span className="text-accent flex-shrink-0">•</span>
+                            <span className="text-zinc-400">
+                              {renderText(line.slice(2))}
+                            </span>
+                          </div>
+                        );
+                      }
+                      if (line && !line.startsWith("**")) {
+                        return (
+                          <p key={lineIdx} className="text-zinc-400 text-lg">
+                            {renderText(line)}
+                          </p>
+                        );
+                      }
+                      if (line.startsWith("**")) {
+                        return (
+                          <p
+                            key={lineIdx}
+                            className="text-zinc-200 font-semibold text-lg"
+                          >
+                            {renderText(line)}
+                          </p>
+                        );
+                      }
+                      return null;
+                    })}
+                  </div>
+                );
+              }
+              return (
+                <p key={idx} className="text-zinc-400 leading-relaxed text-lg">
+                  {renderText(para)}
+                </p>
+              );
+            })}
           </div>
         </section>
 
@@ -221,14 +258,56 @@ const ProjectDetailPage = () => {
           </h2>
           <div className="p-6 rounded-xl bg-surface/30 ring-1 ring-white/10 space-y-4">
             {project.architecture.split("\n\n").map((para, idx) => {
-              if (para.includes("- ")) {
+             // Check for numbered lists (1., 2., etc.) - check if ANY line contains numbers
+             const hasNumberedList = /\n\d+\.\s|\n\d+\.\s/.test("\n" + para);
+             if (hasNumberedList) {
+               return (
+                 <div key={idx} className="space-y-2">
+                   {para.split("\n").map((line, lineIdx) => {
+                     const numberMatch = line.match(/^(\d+)\.\s(.*)$/);
+                     if (numberMatch) {
+                       return (
+                         <div key={lineIdx} className="flex gap-3 ml-4">
+                           <span className="text-accent font-semibold flex-shrink-0">
+                             {numberMatch[1]}.
+                           </span>
+                           <span className="text-zinc-400">
+                             {renderText(numberMatch[2])}
+                           </span>
+                         </div>
+                       );
+                     }
+                     if (line && !line.startsWith("**") && !line.startsWith("###")) {
+                       return (
+                         <p key={lineIdx} className="text-zinc-400 text-lg">
+                           {renderText(line)}
+                         </p>
+                       );
+                     }
+                     if (line.startsWith("**") || line.startsWith("###")) {
+                       return (
+                         <p
+                           key={lineIdx}
+                           className="text-zinc-200 font-semibold text-lg"
+                         >
+                           {renderText(line)}
+                         </p>
+                       );
+                     }
+                     return null;
+                   })}
+                 </div>
+               );
+             }
+             // Check for bullet lists (- )
+             if (para.includes("- ")) {
                 return (
                   <div key={idx} className="space-y-2">
                     {para.split("\n").map((line, lineIdx) => {
                       if (line.startsWith("- ")) {
                         return (
                           <div key={lineIdx} className="flex gap-3 ml-4">
-                            <span className="text-accent">•</span>
+                            <span className="text-accent flex-shrink-0">•</span>
                             <span className="text-zinc-400">
                               {renderText(line.slice(2))}
                             </span>
@@ -426,37 +505,51 @@ const ProjectDetailPage = () => {
                   className="p-6 rounded-xl bg-surface/30 ring-1 ring-white/10 space-y-2"
                 >
                   {item.split("\n").map((line, lineIdx) => {
-                    if (line.startsWith("- ")) {
-                      return (
-                        <div key={lineIdx} className="flex gap-3 ml-4">
-                          <span className="text-accent">•</span>
-                          <span className="text-zinc-400">
-                            {renderText(line.slice(2))}
-                          </span>
-                        </div>
-                      );
-                    }
-                    if (line.startsWith("**") && line.endsWith("**")) {
-                      return (
-                        <p
-                          key={lineIdx}
-                          className="text-zinc-200 font-semibold text-lg mt-3"
-                        >
-                          {renderText(line)}
-                        </p>
-                      );
-                    }
-                    if (line) {
-                      return (
-                        <p
-                          key={lineIdx}
-                          className="text-zinc-400 leading-relaxed"
-                        >
-                          {renderText(line)}
-                        </p>
-                      );
-                    }
-                    return null;
+                   // Check for numbered lists (1., 2., etc.)
+                   const numberMatch = line.match(/^(\d+)\.\s(.*)$/);
+                   if (numberMatch) {
+                     return (
+                       <div key={lineIdx} className="flex gap-3 ml-4">
+                         <span className="text-accent font-semibold flex-shrink-0">
+                           {numberMatch[1]}.
+                         </span>
+                         <span className="text-zinc-400">
+                           {renderText(numberMatch[2])}
+                         </span>
+                       </div>
+                     );
+                   }
+                   if (line.startsWith("- ")) {
+                     return (
+                       <div key={lineIdx} className="flex gap-3 ml-4">
+                         <span className="text-accent flex-shrink-0">•</span>
+                         <span className="text-zinc-400">
+                           {renderText(line.slice(2))}
+                         </span>
+                       </div>
+                     );
+                   }
+                   if (line.startsWith("**") && line.endsWith("**")) {
+                     return (
+                       <p
+                         key={lineIdx}
+                         className="text-zinc-200 font-semibold text-lg mt-3"
+                       >
+                         {renderText(line)}
+                       </p>
+                     );
+                   }
+                   if (line.trim()) {
+                     return (
+                       <p
+                         key={lineIdx}
+                         className="text-zinc-400 leading-relaxed"
+                       >
+                         {renderText(line)}
+                       </p>
+                     );
+                   }
+                   return null;
                   })}
                 </div>
               ))}

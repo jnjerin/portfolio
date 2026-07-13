@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { slideInFromTop } from "@/utils/motion";
-import { projects, filterProjectsByTag, ProjectTag } from "@/data/projects";
+import { filterProjectsByTag, ProjectTag } from "@/data/projects";
 import ProjectFilter from "@/components/projects/ProjectFilter";
 import ProjectGridCard from "@/components/projects/ProjectGridCard";
 

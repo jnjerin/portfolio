@@ -51,7 +51,9 @@ export async function getHashnodePosts(username: string, limit: number = 6): Pro
     });
 
     if (!response.ok) {
-      throw new Error('Failed to fetch Hashnode posts');
+      const text = await response.text();
+      console.error('Hashnode API error:', response.status, text.substring(0, 200));
+      throw new Error(`Failed to fetch Hashnode posts: ${response.status}`);
     }
 
     const data = await response.json();

@@ -71,9 +71,6 @@ const Blog = async () => {
             <p className="text-zinc-400 text-lg">
               No blog posts yet. Check back soon!
             </p>
-            <p className="text-muted text-sm mt-2">
-              Update your Hashnode username in Blog.tsx
-            </p>
           </div>
         )}
       </div>

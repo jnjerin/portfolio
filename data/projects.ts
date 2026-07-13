@@ -339,7 +339,7 @@ export const projects: Project[] = [
     
     tags: ["Full-Stack", "Client Work"],
     status: "Case Study",
-    thumbnail: "/branditbg.png",
+    thumbnail: "/utrial.png",
     liveButtonLabel: "Case Study",
     githubButtonLabel: "Private Repo",
   },
@@ -438,7 +438,7 @@ export const projects: Project[] = [
     status: "Case Study",
     githubUrl: "https://github.com/jnjerin/akiliquest",
     demoVideoUrl: "#", 
-    thumbnail: "/branditbg.png",
+    thumbnail: "/akiliquest.png",
     liveButtonLabel: "Watch Demo",
     githubButtonLabel: "View Code",
   },
@@ -527,9 +527,9 @@ export const projects: Project[] = [
     
     tags: ["Open Source", "Cloud Architecture"],
     status: "Live",
-    githubUrl: "https://github.com/hyperledger-labs/fablo",
+    githubUrl: "https://joanndegwa.hashnode.dev/from-complexity-to-simplicity-navigating-hyperledger-fabric-with-fablo",
     liveUrl: "https://github.com/hyperledger-labs/fablo",
-    thumbnail: "/branditbg.png",
+    thumbnail: "/hyperledger.jpeg",
     liveButtonLabel: "View Project",
     githubButtonLabel: "My Contributions",
   },  
@@ -619,7 +619,7 @@ export const projects: Project[] = [
     status: "Live",
     githubUrl: "https://github.com/adoptium/aqa-tests",
     liveUrl: "https://github.com/adoptium/aqa-tests",
-    thumbnail: "/branditbg.png",
+    thumbnail: "/aqavitlogo.png",
     liveButtonLabel: "View Project",
     githubButtonLabel: "My Contributions",
   }

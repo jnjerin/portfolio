@@ -25,7 +25,7 @@ const HeroContent = () => {
               Full-Stack Engineer
             </div>
             <div className="px-3 py-1.5 rounded-full ring-1 ring-accent-purple/30 font-medium text-sm text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-purple-300 to-purple-300">
-              Open Source Contributor
+              Open Source Practitioner
             </div>
           </div>
         </motion.div>
@@ -34,7 +34,7 @@ const HeroContent = () => {
           variants={slideInFromLeft(0.5)}
           className="text-base md:text-lg text-zinc-400 my-4 max-w-[700px] leading-relaxed"
         >
-          I build web applications that solve real problems, with a focus on scalable backend systems, cloud infrastructure, and AI integrations. I work with Next.js, React, TypeScript, and Node.js. I'm most excited about roles where I can build robust backend systems while shipping features users interact with. I've contributed to open-source projects at Hyperledger Foundation and Eclipse Adoptium.
+          I build modern software systems—from AI-powered applications and cloud-based platforms to backend services and developer tooling. I enjoy designing practical, scalable solutions that solve real-world problems, while actively contributing to the open source ecosystem through engineering, knowledge sharing, and community engagement. I&apos;m most excited by opportunities where I can build robust backend systems while delivering products that people genuinely enjoy using.
         </motion.p>
 
         <motion.div

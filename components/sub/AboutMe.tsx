@@ -22,19 +22,15 @@ const AboutMe = () => {
             </h2>
 
             <p className="text-base md:text-lg text-zinc-400 leading-relaxed">
-              I'm a full-stack engineer who builds systems that scale — from automation tooling to AI-powered platforms.
+              I&apos;m a full-stack engineer who enjoys building software where thoughtful architecture matters just as much as the user experience. My work spans full-stack web applications, backend services, AI-powered systems, cloud technologies, and developer tooling, with a growing focus on designing scalable and maintainable platforms.
             </p>
 
             <p className="text-base md:text-lg text-zinc-300 leading-relaxed">
-              I've contributed to open-source projects at the Hyperledger Foundation (blockchain network automation) and Eclipse Adoptium (Java runtime verification), where I worked with globally distributed teams to build developer tooling used by thousands of engineers. I've also built client-facing web applications, serverless AI platforms on AWS, and a clinical trials management system with distributed backend architecture.
+              Beyond writing code, I&apos;m an active participant in the open source ecosystem, contributing through software engineering, technical writing, documentation, community initiatives, and knowledge sharing. I enjoy collaborating with distributed teams and believe some of the best software is built in the open.
             </p>
 
             <p className="text-base md:text-lg text-zinc-300 leading-relaxed">
-              My strongest work combines React/Next.js/TypeScript frontends with Node.js backends. I'm comfortable with cloud infrastructure (AWS, Docker, Kubernetes) and deployment pipelines.
-            </p>
-
-            <p className="text-base md:text-lg text-zinc-300 leading-relaxed">
-              I work across the full stack — from UI components to CI/CD pipelines — and I enjoy projects that involve AI integrations, distributed systems, or domain-specific requirements like healthcare compliance.
+              My strongest experience is building modern web applications with Next.js, React, TypeScript, and Node.js, while designing backend systems that are modular, maintainable, and built to evolve. I&apos;m particularly interested in projects involving backend architecture, cloud services, AI integrations, automation, and solving complex real-world problems.
             </p>
           </motion.div>
 

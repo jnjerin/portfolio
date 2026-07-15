@@ -19,7 +19,7 @@ const ProjectDetailPage = () => {
             Project Not Found
           </h1>
           <p className="text-zinc-400 mb-8">
-            Sorry, we couldn't find the project you're looking for.
+          Sorry, we couldn&apos;t find the project you&apos;re looking for.
           </p>
           <Link
             href="/#projects"

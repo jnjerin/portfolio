@@ -131,9 +131,6 @@ const Skills = () => {
           <h2 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gradient-start via-accent-purple to-gradient-end mb-4">
             Technical Skills
           </h2>
-          <p className="text-zinc-400 text-lg max-w-2xl text-center">
-            Organized by proficiency level and frequency of use
-          </p>
         </motion.div>
 
         <div className="space-y-16">
@@ -207,7 +204,7 @@ const Skills = () => {
               </div>
               <div className="px-4 py-2 rounded-lg bg-gradient-to-r from-accent-purple/10 to-highlight/10 ring-1 ring-accent-purple/30 font-medium text-sm">
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-purple to-highlight">
-                  AI/ML
+                  AI
                 </span>
               </div>
               <div className="px-4 py-2 rounded-lg bg-gradient-to-r from-highlight/10 to-accent-purple/10 ring-1 ring-highlight/30 font-medium text-sm">

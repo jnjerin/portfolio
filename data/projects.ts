@@ -5,8 +5,8 @@ export type ProjectStatus =
   | "In Development";
 export type ProjectTag =
   | "Open Source"
-  | "AI/ML"
-  | "Cloud Architecture"
+  | "AI"
+  | "Cloud & Serverless"
   | "Full-Stack"
   | "Quality Assurance"
   | "Client Work";
@@ -139,7 +139,7 @@ export const projects: Project[] = [
       "AWS Lambda",
       "OpenAI API",
     ],
-    tags: ["Full-Stack", "AI/ML", "Cloud Architecture"],
+    tags: ["Full-Stack", "AI", "Cloud & Serverless"],
     status: "Live",
     githubUrl: "https://github.com/jnjerin/brandit",
     liveUrl: "https://brandit-beta.vercel.app/",
@@ -231,7 +231,7 @@ export const projects: Project[] = [
       "OpenAI API",
     ],
     
-    tags: ["Full-Stack", "AI/ML", "Cloud Architecture"],
+    tags: ["Full-Stack", "AI", "Cloud & Serverless"],
     status: "Case Study",
     githubUrl: "https://github.com/jnjerin/churnguard",
     thumbnail: "/churnguardbg.png",
@@ -252,7 +252,7 @@ export const projects: Project[] = [
       description: "I designed and implemented the core backend architecture, API layer, database schema, and authentication systems for UTrial while collaborating with other developers."
     },
     
-    architecture: "**Backend Architecture:**\n- **API Layer:** Fastify (Node.js) chosen for better performance—benchmarks show ~20-30% improvement under load, important for handling concurrent form submissions across multiple sites\n- **Database:** PostgreSQL with Prisma ORM for compile-time type-safe queries\n- **Authentication:** JWT-based auth with refresh token rotation and bcrypt password hashing\n- **Authorization:** Middleware-enforced RBAC with organization/site-level access isolation\n- **Validation:** Multi-layer validation (Zod schemas at API, Prisma constraints at DB, business logic)\n- **Security:** Encrypted photo storage for sensitive participant data with access logging\n\n**Multi-Tenant Data Model:**\n\n*Organizational Hierarchy:*\n- Organizations → Sites → Users (with role-based permissions)\n\n*Study Management:*\n- Organizations → Sites → Studies → Visit Schedules → Form Templates\n\n*Participant Tracking:*\n- Studies → Participants → Visits → Form Submissions → Approval Workflow\n\n**Multi-Platform Architecture:**\n\nThe backend is designed to serve both web and mobile frontends with equal priority:\n\n*Web Application (Next.js/React):*\n- Role-based dashboards for all users (admins, PIs, data officers, coordinators, clinicians)\n- Study management, participant tracking, and data oversight across all user roles\n- Form template creation and protocol configuration\n- Analytics and reporting for research coordinators\n- Multi-user collaboration for distributed teams\n\n*Mobile Application (React Native/Expo):*\n- Field data collection for clinicians in remote clinic settings\n- Offline-capable form submission with automatic sync\n- Visit scheduling and participant tracking on-site\n- Optimized for limited bandwidth and flaky network conditions\n\n*Backend Optimizations Supporting Both:*\n- API pagination and response compression (benefits mobile bandwidth, improves web speed)\n- Idempotent submission IDs prevent duplicate forms over unreliable connections\n- JWT refresh token rotation for long-lived sessions (mobile clinicians, web admin users)\n- Query optimization for variable network conditions (rural areas, slow network environments)\n\nThe initial MVP prioritized the web dashboard for rapid stakeholder feedback and workflow validation, with mobile functionality planned for phase 2 field deployment.\n\n**Data Flow:**\n\n1. **Client Request** (Web/Mobile) → Hits API endpoint\n2. **JWT Authentication** → Validates user identity and session\n3. **RBAC Middleware** → Checks role permissions (org/site access)\n4. **API Handler (Fastify)** → Processes business logic\n5. **Prisma ORM** → Auto-filters queries by organization/site\n6. **PostgreSQL** → Returns only authorized data\n7. **Multi-Layer Validation** → Zod schemas + Prisma constraints + business rules\n8. **Audit Log** → Records transaction (who, what, when) in append-only table\n9. **Response** → Returns data to client with proper formatting",
+    architecture: "**Backend Architecture:**\n- **API Layer:** Fastify (Node.js) chosen for better performance—benchmarks show ~20-30% improvement under load, important for handling concurrent form submissions across multiple sites\n- **Database:** PostgreSQL with Prisma ORM for compile-time type-safe queries\n- **Authentication:** JWT-based auth with refresh token rotation and bcrypt password hashing\n- **Authorization:** Middleware-enforced RBAC with organization/site-level access isolation\n- **Validation:** Multi-layer validation (Zod schemas at API, Prisma constraints at DB, business logic)\n- **Security:** Encrypted photo storage for sensitive participant data with access logging\n\n**Multi-Tenant Data Model:**\n\nOrganizational Hierarchy:\n- Organizations → Sites → Users (with role-based permissions)\n\nStudy Management:\n- Organizations → Sites → Studies → Visit Schedules → Form Templates\n\nParticipant Tracking:\n- Studies → Participants → Visits → Form Submissions → Approval Workflow\n\n**Multi-Platform Architecture:**\n\nThe backend is designed to serve both web and mobile frontends with equal priority:\n\nWeb Application (Next.js/React):\n- Role-based dashboards for all users (admins, PIs, data officers, coordinators, clinicians)\n- Study management, participant tracking, and data oversight across all user roles\n- Form template creation and protocol configuration\n- Analytics and reporting for research coordinators\n- Multi-user collaboration for distributed teams\n\nMobile Application (React Native/Expo):\n- Field data collection for clinicians in remote clinic settings\n- Offline-capable form submission with automatic sync\n- Visit scheduling and participant tracking on-site\n- Optimized for limited bandwidth and flaky network conditions\n\nBackend Optimizations Supporting Both:\n- API pagination and response compression (benefits mobile bandwidth, improves web speed)\n- Idempotent submission IDs prevent duplicate forms over unreliable connections\n- JWT refresh token rotation for long-lived sessions (mobile clinicians, web admin users)\n- Query optimization for variable network conditions (rural areas, slow network environments)\n\nThe initial MVP prioritized the web dashboard for rapid stakeholder feedback and workflow validation, with mobile functionality planned for phase 2 field deployment.\n\n**Data Flow:**\n\n1. **Client Request** (Web/Mobile) → Hits API endpoint\n2. **JWT Authentication** → Validates user identity and session\n3. **RBAC Middleware** → Checks role permissions (org/site access)\n4. **API Handler (Fastify)** → Processes business logic\n5. **Prisma ORM** → Auto-filters queries by organization/site\n6. **PostgreSQL** → Returns only authorized data\n7. **Multi-Layer Validation** → Zod schemas + Prisma constraints + business rules\n8. **Audit Log** → Records transaction (who, what, when) in append-only table\n9. **Response** → Returns data to client with proper formatting",
     
     decisions: [
       "Chose Fastify over Express for better performance—benchmarks show ~20-30% improvement under load, important for handling concurrent form submissions across multiple sites",
@@ -434,7 +434,7 @@ export const projects: Project[] = [
       "Node.js",
     ],
     
-    tags: ["Full-Stack", "AI/ML"],
+    tags: ["Full-Stack", "AI"],
     status: "Case Study",
     githubUrl: "https://github.com/jnjerin/akiliquest",
     demoVideoUrl: "#", 
@@ -525,7 +525,7 @@ export const projects: Project[] = [
       "Git",
     ],
     
-    tags: ["Open Source", "Cloud Architecture"],
+    tags: ["Open Source", "Cloud & Serverless"],
     status: "Live",
     githubUrl: "https://joanndegwa.hashnode.dev/from-complexity-to-simplicity-navigating-hyperledger-fabric-with-fablo",
     liveUrl: "https://github.com/hyperledger-labs/fablo",
@@ -627,8 +627,8 @@ export const projects: Project[] = [
 
 export const uniqueTags: ProjectTag[] = [
   "Open Source",
-  "AI/ML",
-  "Cloud Architecture",
+  "AI",
+  "Cloud & Serverless",
   "Full-Stack",
   "Client Work",
 ];

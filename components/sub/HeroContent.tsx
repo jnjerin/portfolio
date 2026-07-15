@@ -73,7 +73,7 @@ const HeroContent = () => {
             href="#contact"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-surface/60 ring-1 ring-white/10 text-zinc-100 font-semibold transition-all duration-300 hover:bg-surface/80 hover:ring-white/20"
           >
-            Let's Connect
+            Let&apos;s Connect
           </a>
         </motion.div>
       </div>

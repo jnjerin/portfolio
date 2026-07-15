@@ -1,11 +1,11 @@
 import React from 'react'
-import Introduction from '@/components/sub/Introduction'
+import HeroContent from '@/components/sub/HeroContent'
 import AboutMe from '@/components/sub/AboutMe'
 
 export const Hero = () => {
   return (
     <div className='relative flex flex-col h-full w-full' id="home">
-        <Introduction />
+        <HeroContent />
         <AboutMe />
     </div>
   )
